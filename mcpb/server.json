@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.carlostapiacl/keyreeve",
+  "title": "keyreeve",
+  "description": "Agents use API keys from a macOS vault without seeing them. Needs Keyreeve.app.",
+  "repository": { "url": "https://github.com/carlostapiacl/keyreeve", "source": "github" },
+  "version": "0.1.0-alpha.2",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/carlostapiacl/keyreeve/releases/download/v0.1.0-alpha.2/keyreeve-mcp.mcpb",
+      "fileSha256": "8542139b141327a50f84d2e46cee994cdd66728d631eb4acc9b3f622f46526fe",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

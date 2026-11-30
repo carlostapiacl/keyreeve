@@ -84,6 +84,10 @@ Point its config at the variables (`{env:OPENAI_API_KEY}` in opencode), includin
 remote MCP server that signs in with OAuth is signed in once by keyreeve, which then keeps the refresh token and renews
 the access token itself: see [the reference](docs/reference.md#a-remote-mcp-server-that-signs-in-with-oauth).
 
+The MCP server is listed on Glama:
+
+[![carlostapiacl/keyreeve MCP server](https://glama.ai/mcp/servers/carlostapiacl/keyreeve/badge)](https://glama.ai/mcp/servers/carlostapiacl/keyreeve)
+
 ## Levels
 
 | level | what happens |

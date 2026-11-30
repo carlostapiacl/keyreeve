@@ -1,0 +1,19 @@
+{
+  "manifest_version": "0.3",
+  "name": "keyreeve",
+  "display_name": "keyreeve",
+  "version": "0.1.0-alpha.2",
+  "description": "Agents use API keys from a macOS vault without seeing them.",
+  "long_description": "keyreeve seals API keys with the Mac's Secure Enclave. Through this server an agent finds, checks and uses a key: a command runs with a stand-in of the same shape and a local proxy puts the real key only on requests to that key's provider, after you approve with your fingerprint. Requires Keyreeve.app (brew install --cask carlostapiacl/tap/keyreeve); this bundle only starts the keyreeve-vault it ships with. Alpha.",
+  "author": { "name": "Carlos Tapia", "url": "https://github.com/carlostapiacl" },
+  "repository": { "type": "git", "url": "https://github.com/carlostapiacl/keyreeve" },
+  "homepage": "https://carlostapiacl.github.io/keyreeve/",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/keyreeve-mcp",
+    "mcp_config": { "command": "${__dirname}/server/keyreeve-mcp", "args": [], "env": {} }
+  },
+  "keywords": ["secrets", "api-keys", "vault", "secure-enclave", "macos"],
+  "license": "MIT",
+  "compatibility": { "platforms": ["darwin"] }
+}

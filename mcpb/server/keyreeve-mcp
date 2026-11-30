@@ -1,0 +1,10 @@
+#!/bin/sh
+# keyreeve's MCP server lives inside Keyreeve.app, next to the vault it opens.
+# This bundle ships no binary of its own: it starts the one you installed.
+for app in /Applications/Keyreeve.app "$HOME/Applications/Keyreeve.app"; do
+  if [ -x "$app/Contents/MacOS/keyreeve-vault" ]; then
+    exec "$app/Contents/MacOS/keyreeve-vault" mcp
+  fi
+done
+echo "keyreeve: Keyreeve.app is not installed. Install it with: brew install --cask carlostapiacl/tap/keyreeve" >&2
+exit 1

@@ -3,7 +3,7 @@
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 
 Una bóveda de claves para tu Mac. Tus claves de API quedan selladas en tu equipo, los agentes las usan sin verlas y lo
-propio de cada proveedor vive en una receta chica que escribe la comunidad.
+propio de cada proveedor vive en una receta chica que cualquiera puede escribir.
 
 [Sitio](https://carlostapiacl.github.io/keyreeve/es/) · [English](README.md) · [Referencia](docs/reference.es.md) ·
 [Modelo de amenazas](THREAT_MODEL.md) · [Seguridad](SECURITY.md) · [Cómo contribuir](CONTRIBUTING.es.md)
@@ -61,14 +61,15 @@ La ventana tiene tres lugares: **Inicio** (lo que espera por ti y las claves en 
 3. **Agrega una clave.** Cópiala desde tu proveedor y aprieta **+**. keyreeve reconoce el proveedor por el inicio de la clave.
 4. **Ofrécela a los agentes.** En la página de la clave, en **Uso**, marca **Ofrecida a los agentes** y elige un nivel.
 5. **Conecta tu agente.** **Herramientas > Agentes** copia el comando para Claude Code:
-   `claude mcp add --scope user keyreeve -- "<ruta>/keyreeve-vault" mcp`. Otros clientes MCP corren `keyreeve-vault mcp`.
+   `claude mcp add --scope user keyreeve -- "<ruta>/keyreeve-vault" mcp`. Otros clientes MCP corren `keyreeve mcp`.
 
 Después pídele al agente que use la clave. Llama a `use_key` con un comando como `curl`, tú lo apruebas con tu huella y el
-comando corre con el reemplazo. Lo mismo desde una terminal:
+comando corre con el reemplazo. Lo mismo desde una terminal, donde Homebrew instala el comando como `keyreeve` (al compilarlo
+queda en `app/dist/keyreeve-vault`):
 
 ```bash
-keyreeve-vault use github --reason "listar repos" -- gh repo list
-keyreeve-vault use meta-ads,calcom,sentry -- python3 reporte.py   # varias claves, una ventana, una huella
+keyreeve use github --reason "listar repos" -- gh repo list
+keyreeve use meta-ads,calcom,sentry -- python3 reporte.py   # varias claves, una ventana, una huella
 ```
 
 ![La página de una clave, en la pestaña Uso, ofrecida a los agentes](docs/img/es/key-usage.png)
@@ -79,7 +80,7 @@ Un agente de código puede correr entero bajo `use`, así que solo tiene reempla
 registros nunca tienen una clave real.
 
 ```bash
-keyreeve-vault use openai,github --as openai=OPENAI_API_KEY,github=GITHUB_TOKEN --for 8h -- opencode
+keyreeve use openai,github --as openai=OPENAI_API_KEY,github=GITHUB_TOKEN --for 8h -- opencode
 ```
 
 Su configuración apunta a las variables (`{env:OPENAI_API_KEY}` en opencode), también en los encabezados de un servidor MCP
@@ -96,8 +97,8 @@ token y renueva el token de acceso por su cuenta: ver
 | Libre | Una huella y después cualquier comando hasta que cierres Keyreeve, un día como máximo. |
 | Siempre, sin huella | Los agentes la usan por el proxy sin preguntar, aunque reinicies. Déjalo para claves que solo leen. |
 
-El valor real (`keyreeve-vault get`, `--real`, `run_with_key`) pide tu huella cada vez. Cerrar Keyreeve, **Bloquear todo**
-en la barra de menú o `keyreeve-vault revoke` terminan todos los permisos. Cada sí, no y uso queda en
+El valor real (`keyreeve get`, `--real`, `run_with_key`) pide tu huella cada vez. Cerrar Keyreeve, **Bloquear todo**
+en la barra de menú o `keyreeve revoke` terminan todos los permisos. Cada sí, no y uso queda en
 `~/.keyreeve/audit.jsonl`, sin valores y con cada línea encadenada a la anterior.
 
 ![La sección Agentes, con las claves ofrecidas y sus niveles](docs/img/es/agents.png)

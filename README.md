@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A key vault for your Mac. Your API keys stay sealed on your machine, agents use them without seeing them, and each
-provider's quirks live in a small recipe file the community writes.
+provider's quirks live in a small recipe file anyone can write.
 
 [Website](https://carlostapiacl.github.io/keyreeve/) · [Español](README.es.md) · [Reference](docs/reference.md) ·
 [Threat model](THREAT_MODEL.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
@@ -59,14 +59,15 @@ The window has three places: **Home** (what waits on you and the keys in use), *
 3. **Add a key.** Copy it from your provider and press **+**. keyreeve tells the provider from how the key starts.
 4. **Offer it to agents.** On the key's page, under **Usage**, check **Offered to agents** and pick a level.
 5. **Connect your agent.** **Tools > Agents** copies the command for Claude Code:
-   `claude mcp add --scope user keyreeve -- "<path>/keyreeve-vault" mcp`. Other MCP clients run `keyreeve-vault mcp`.
+   `claude mcp add --scope user keyreeve -- "<path>/keyreeve-vault" mcp`. Other MCP clients run `keyreeve mcp`.
 
 Then ask the agent to use the key. It calls `use_key` with a command such as `curl`, you approve with your fingerprint, and
-the command runs with a stand-in. The same from a terminal:
+the command runs with a stand-in. The same from a terminal, where Homebrew installs
+the command as `keyreeve` (a build from source leaves it in `app/dist/keyreeve-vault`):
 
 ```bash
-keyreeve-vault use github --reason "list repos" -- gh repo list
-keyreeve-vault use meta-ads,calcom,sentry -- python3 report.py   # several keys, one window, one fingerprint
+keyreeve use github --reason "list repos" -- gh repo list
+keyreeve use meta-ads,calcom,sentry -- python3 report.py   # several keys, one window, one fingerprint
 ```
 
 ![A key's page, on the Usage tab, with the key offered to agents](docs/img/key-usage.png)
@@ -77,7 +78,7 @@ A coding agent can run under `use` as a whole, so it holds only stand-ins: its c
 have a real key.
 
 ```bash
-keyreeve-vault use openai,github --as openai=OPENAI_API_KEY,github=GITHUB_TOKEN --for 8h -- opencode
+keyreeve use openai,github --as openai=OPENAI_API_KEY,github=GITHUB_TOKEN --for 8h -- opencode
 ```
 
 Point its config at the variables (`{env:OPENAI_API_KEY}` in opencode), including the headers of a remote MCP server. A
@@ -97,8 +98,8 @@ The MCP server is listed on Glama:
 | Free | One fingerprint, then any command until you quit Keyreeve, for a day at most. |
 | Always, no fingerprint | Agents use it through the proxy with no question, across restarts. Keep it for keys that only read. |
 
-The real value (`keyreeve-vault get`, `--real`, `run_with_key`) asks for your fingerprint every time. Quitting Keyreeve,
-**Lock everything** in the menu bar or `keyreeve-vault revoke` ends every permission. Every yes, no and use goes in
+The real value (`keyreeve get`, `--real`, `run_with_key`) asks for your fingerprint every time. Quitting Keyreeve,
+**Lock everything** in the menu bar or `keyreeve revoke` ends every permission. Every yes, no and use goes in
 `~/.keyreeve/audit.jsonl`, with no values and each line chained to the one before.
 
 ![The Agents section, with the keys offered to agents and their levels](docs/img/agents.png)
